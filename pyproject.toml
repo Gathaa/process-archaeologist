@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "process-archaeologist"
+version = "0.1.0"
+description = "Rebuild how a business process really runs from its event log, and check it against policy"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.110",
+  "psycopg[binary]>=3.1",
+  "psycopg-pool>=3.2",
+  "pydantic>=2.6",
+  "python-multipart>=0.0.9",
+  "pyyaml>=6",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["httpx>=0.27", "pytest>=8", "ruff>=0.5"]
+crosscheck = ["pm4py>=2.7"]
+
+[project.scripts]
+process-archaeologist = "process_archaeologist.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+process_archaeologist = ["schema.sql"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
