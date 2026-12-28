@@ -1,0 +1,31 @@
+# Buying policy for the demo log.
+rules:
+  - name: Approval before purchase order
+    type: precedes
+    first: Approve request
+    second: Create purchase order
+
+  - name: Requester cannot approve
+    type: different_people
+    first: Create request
+    second: Approve request
+
+  - name: Goods received before payment
+    type: precedes
+    first: Receive goods
+    second: Pay invoice
+
+  - name: Pay each invoice once
+    type: at_most_once
+    activity: Pay invoice
+
+  - name: Approve within 3 days
+    type: within_hours
+    start: Submit request
+    end: Approve request
+    hours: 72
+
+  - name: No return after issue
+    type: not_after
+    activity: Return to requester
+    after: Issue purchase order
